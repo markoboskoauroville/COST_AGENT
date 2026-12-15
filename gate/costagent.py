@@ -37,6 +37,7 @@ import time
 import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import os as _os; _os.environ["TAILSCALE_BE_CLI"] = "1"  # 15.12.2026: else the Tailscale binary may open a second menu-bar program
 
 HOME = os.path.expanduser("~")
 DATA = os.environ.get("COSTAGENT_DATA") or os.path.join(HOME, ".mantra-os", "cost-agent")
