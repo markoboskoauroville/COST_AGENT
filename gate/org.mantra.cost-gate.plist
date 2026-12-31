@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>org.mantra.cost-gate</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/markobosko/.pyenv/versions/3.10.14/bin/python3</string>
+    <string>/Users/markobosko/Developer/COST_AGENT/gate/costagent.py</string>
+    <string>serve</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>LANG</key><string>en_GB.UTF-8</string>
+    <key>COSTAGENT_LAUNCHD</key><string>1</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>5</integer>
+  <key>StandardOutPath</key><string>/Users/markobosko/.mantra-os/cost-agent/gate.log</string>
+  <key>StandardErrorPath</key><string>/Users/markobosko/.mantra-os/cost-agent/gate.log</string>
+</dict>
+</plist>

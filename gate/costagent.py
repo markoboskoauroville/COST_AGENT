@@ -530,7 +530,23 @@ class H(BaseHTTPRequestHandler):
         self._send(404, "{}")
 
 
+LABEL = "org.mantra.cost-gate"
+
+
+def hand_to_agent():
+    """With the LaunchAgent installed only launchd runs the gate. A `serve` from the app or a client wakes the agent
+    and leaves, else it would claim the next port and be a second gate."""
+    if os.environ.get("COSTAGENT_LAUNCHD") or not os.path.exists(os.path.join(HOME, "Library", "LaunchAgents", LABEL + ".plist")):
+        return False
+    try:
+        return subprocess.run(["launchctl", "kickstart", f"gui/{os.getuid()}/{LABEL}"], capture_output=True, timeout=10).returncode == 0
+    except Exception:
+        return False
+
+
 def serve():
+    if hand_to_agent():
+        return
     sys.path.insert(0, os.path.join(HOME, ".local", "bin"))
     p = port()
     try:
