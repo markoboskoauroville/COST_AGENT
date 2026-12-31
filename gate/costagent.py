@@ -546,8 +546,11 @@ def serve():
     srv = ThreadingHTTPServer(("127.0.0.1", p), H)
     ts = tailscale_ip()
     if ts:                                        # the second listener: the Mac's Tailscale address only, never 0.0.0.0
-        srv2 = ThreadingHTTPServer((ts, p), H)
-        threading.Thread(target=srv2.serve_forever, daemon=True).start()
+        try:                                      # Tailscale stopped still prints its address, but no interface has it
+            srv2 = ThreadingHTTPServer((ts, p), H)
+            threading.Thread(target=srv2.serve_forever, daemon=True).start()
+        except OSError:
+            ts = ""
     print(f"costagent on 127.0.0.1:{p} and {ts or 'no tailscale'}", flush=True)
     srv.serve_forever()
 
